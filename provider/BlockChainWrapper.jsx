@@ -9,7 +9,6 @@ import {
   arbitrum,
   base,
   bsc,
-  bscTestnet,
 } from "wagmi/chains";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import { Fragment } from "react";
@@ -19,7 +18,7 @@ export const queryClient = new QueryClient();
 const config = getDefaultConfig({
   appName: "My RainbowKit App",
   projectId: "YOUR_PROJECT_ID",
-  chains: [bsc, bscTestnet],
+  chains: [bsc],
   ssr: true,
 });
 

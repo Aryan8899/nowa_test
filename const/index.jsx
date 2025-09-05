@@ -27,15 +27,15 @@ export const formatCurrency = ({ value, symbol }) => {
 
 export const appConfigurationsMainNet = [
   {
-    rpc: "https://data-seed-prebsc-1-s1.bnbchain.org:8545/",
+    rpc: "https://bsc-dataseed1.binance.org/", 
     explorerName: "BscScan",
-    explorerUrl: "https://testnet.bscscan.com/",
-    chainId: 97,
-    chainName: "BNB Smart Chain Testnet",
+    explorerUrl: "https://bscscan.com/", 
+    chainId: 56, 
+    chainName: "BNB Smart Chain", 
     nativeCurrency: {
       decimals: 18,
       name: "BNB",
-      symbol: "tBNB",
+      symbol: "BNB", 
     },
     multicall3Address: "0xca11bde05977b3631167028862be2a173976ca11",
   },
