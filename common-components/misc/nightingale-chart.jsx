@@ -1,4 +1,7 @@
-import React, { useMemo } from "react";
+"use client"
+
+
+import React, { useMemo, useEffect, useState } from "react";
 import ReactECharts from "echarts-for-react";
 import * as echarts from "echarts";
 import { useTailwindBreakpoints } from "@/hooks/useTailwindBreakpoints";
@@ -13,6 +16,16 @@ try {
 }
 
 export default function NightingaleChart({ cardData }) {
+
+
+  const [dpr, setDpr] = useState(1);
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setDpr(window.devicePixelRatio || 1);
+    }
+  }, []);
+
+
   // Guard clause for missing or invalid data
   if (!cardData || !Array.isArray(cardData) || cardData.length === 0) {
     return (
@@ -30,7 +43,7 @@ export default function NightingaleChart({ cardData }) {
     console.warn("useTailwindBreakpoints hook failed:", error);
     breakpoints = { sm: false, md: false, lg: false, xl: false, "2xl": false };
   }
-  
+
   const { sm, md, lg, xl, "2xl": xxl } = breakpoints;
 
   const chartDataFormatted = useMemo(() => {
@@ -119,7 +132,7 @@ export default function NightingaleChart({ cardData }) {
     color: chartDataFormatted.color,
     tooltip: {
       trigger: "item",
-      formatter: function(params) {
+      formatter: function (params) {
         return `${params.name}: ${params.value}%`;
       },
       textStyle: {
@@ -154,19 +167,19 @@ export default function NightingaleChart({ cardData }) {
             fontSize: config.fontSize,
             fontWeight: "bold",
             color: "white",
-            formatter: function(params) {
+            formatter: function (params) {
               let name = params.name;
-              
+
               // Truncate based on screen size
               if (name.length > config.maxNameLength) {
                 name = name.substr(0, config.maxNameLength) + '...';
               }
-              
+
               // Break long names into multiple lines with responsive line length
               const words = name.split(' ');
               let lines = [];
               let currentLine = '';
-              
+
               for (let i = 0; i < words.length; i++) {
                 const word = words[i];
                 if ((currentLine + word).length > config.maxLineLength && currentLine !== '') {
@@ -179,7 +192,7 @@ export default function NightingaleChart({ cardData }) {
               if (currentLine.trim() !== '') {
                 lines.push(currentLine.trim());
               }
-              
+
               // Limit lines on mobile
               if (!sm && lines.length > 2) {
                 lines = lines.slice(0, 2);
@@ -187,7 +200,7 @@ export default function NightingaleChart({ cardData }) {
                   lines[1] = lines[1].substr(0, config.maxLineLength - 3) + '...';
                 }
               }
-              
+
               return lines.join('\n') + `\n${params.value}%`;
             },
             textStyle: {
@@ -217,9 +230,9 @@ export default function NightingaleChart({ cardData }) {
         theme={"my_theme"}
         option={option}
         style={{ height: "100%", width: "100%" }}
-        opts={{ 
+        opts={{
           renderer: 'canvas',
-          devicePixelRatio: window.devicePixelRatio || 1
+          devicePixelRatio: dpr,
         }}
         onChartReady={() => {
           console.log("Chart rendered successfully");
