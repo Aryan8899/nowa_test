@@ -17,7 +17,7 @@ export const queryClient = new QueryClient();
 
 const config = getDefaultConfig({
   appName: "My RainbowKit App",
-  projectId: "YOUR_PROJECT_ID",
+  projectId: "bd682e2457633b8755ee89d61169f2a3",
   chains: [bsc],
   ssr: true,
 });
